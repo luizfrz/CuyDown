@@ -1,6 +1,10 @@
-# cuyDown  
+<p align="center">Baixa vídeos do YouTube, TikTok, Instagram e X. Uso local.</p>
 
-Baixa vídeos do YouTube, TikTok, Instagram e X. Go + Tailwind CSS. Uso local.
+<img alt="Go" src="https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white" />
+<img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" />
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black" />
+<img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white" />
+<img alt="yt-dlp" src="https://img.shields.io/badge/yt--dlp-FF0000" />
 
 ## Requisitos
 
@@ -16,9 +20,6 @@ make run     # compila o CSS e sobe em http://localhost:8000 (outra porta: PORT=
 make build   # gera bin/cuydown com o site embutido
 make test
 ```
-
-Se uma plataforma parar de funcionar: `uv tool upgrade yt-dlp`.
-
 ## Estrutura
 
 ```
