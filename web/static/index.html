@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR" class="bg-field">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f49d8">
+  <meta name="description" content="Baixe vídeos do YouTube, TikTok, Instagram e X.">
+  <title>cuyDown · Dá um link pro cuy</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="flex min-h-dvh flex-col overflow-x-hidden font-sans text-paper antialiased">
+  <main class="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 content-center items-center gap-8 px-5 pb-6 lg:grid-cols-[5fr_7fr] lg:gap-14">
+    <div class="text-center lg:text-left">
+      <h1 class="headline">Dá um link pro cuy.</h1>
+      <p class="mt-4 text-xl">Ele mastiga e devolve o vídeo.</p>
+      <ul aria-label="Plataformas suportadas" class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 lg:justify-start">
+        <li class="platform" data-hosts="youtube.com youtu.be">YouTube</li>
+        <li class="platform" data-hosts="tiktok.com">TikTok</li>
+        <li class="platform" data-hosts="instagram.com">Instagram</li>
+        <li class="platform" data-hosts="x.com twitter.com">X (Twitter)</li>
+      </ul>
+    </div>
+
+    <div class="creature mx-auto w-full max-w-2xl">
+      <svg class="cuy mx-auto block w-4/5" viewBox="0 0 600 360" aria-hidden="true" overflow="visible">
+        <defs>
+          <clipPath id="body-shape">
+            <path d="M40 360C34 262 62 176 128 118C176 72 232 50 304 52C382 50 442 78 488 128C544 188 566 268 558 360Z"/>
+          </clipPath>
+        </defs>
+
+        <g class="ear ear-left">
+          <path class="fill-fur-dark" d="M142 112C92 74 40 86 32 122C26 158 68 182 124 162Z"/>
+          <path class="fill-blush" d="M124 118C96 100 62 104 56 126C54 148 80 158 112 148Z"/>
+        </g>
+        <g class="ear ear-right">
+          <path class="fill-fur-dark" d="M458 108C508 72 562 84 568 122C574 158 530 180 478 160Z"/>
+          <path class="fill-blush" d="M476 116C504 96 538 102 544 126C546 148 520 156 490 146Z"/>
+        </g>
+
+        <path class="fill-fur" d="M266 62C272 34 290 22 308 16C303 32 307 40 313 42C323 29 338 26 350 29C338 40 335 50 338 62Z"/>
+        <g clip-path="url(#body-shape)">
+          <rect class="fill-fur" width="600" height="360"/>
+          <path class="fill-fur-dark" d="M352 40C440 50 508 108 514 178C520 232 468 256 420 234C368 214 342 170 340 122C338 92 338 66 352 40Z"/>
+          <path class="fill-paper" d="M282 40C302 100 262 150 230 192C192 244 196 312 232 360H374C412 310 410 242 372 196C336 150 312 104 332 40Z"/>
+        </g>
+
+        <ellipse class="cheek fill-blush" cx="150" cy="228" rx="30" ry="18"/>
+        <ellipse class="cheek fill-blush" cx="456" cy="226" rx="30" ry="18"/>
+
+        <ellipse class="fill-paper" cx="402" cy="164" rx="28" ry="32"/>
+        <g class="eyes-open">
+          <g class="eye">
+            <ellipse class="fill-ink" cx="204" cy="168" rx="18" ry="22"/>
+            <circle class="fill-paper" cx="211" cy="159" r="6"/>
+          </g>
+          <g class="eye">
+            <ellipse class="fill-ink" cx="400" cy="166" rx="18" ry="22"/>
+            <circle class="fill-paper" cx="407" cy="157" r="6"/>
+          </g>
+        </g>
+        <path class="eyes-happy fill-none stroke-ink" stroke-width="9" stroke-linecap="round" d="M184 176Q204 146 224 176M382 174Q401 144 420 174"/>
+        <path class="eyes-cross fill-none stroke-ink" stroke-width="9" stroke-linecap="round" d="M190 154l28 28m0-28l-28 28M387 150l28 28m0-28l-28 28"/>
+
+        <path class="fill-none stroke-ink" stroke-width="3" stroke-linecap="round" d="M150 206L62 188M148 222L56 228M454 204L542 186M456 220L548 226"/>
+
+        <g class="jaw">
+          <path class="fill-paper stroke-ink" stroke-width="3" stroke-linejoin="round" d="M287 252h14v24q-7 4-14 0zM303 252h14v24q-7 4-14 0z"/>
+          <path class="fill-none stroke-ink" stroke-width="5" stroke-linecap="round" d="M302 230v15m0 0q-14 16-32 3m32-3q14 16 32 3"/>
+        </g>
+        <path class="fill-blush stroke-ink" stroke-width="4" stroke-linejoin="round" d="M275 206C288 195 316 195 329 206C322 223 311 231 302 231C293 231 282 223 275 206Z"/>
+      </svg>
+
+      <!-- -11.2% encosta a tira logo abaixo dos dentes em qualquer largura -->
+      <div class="relative -mt-[11.2%]">
+        <form id="form" class="strip">
+          <label for="url" class="sr-only">Link do vídeo</label>
+          <div class="link-line">
+            <input id="url" type="url" required autocomplete="off" placeholder="cole o link aqui">
+            <button id="paste" type="button" class="paste">Colar</button>
+          </div>
+          <button id="go" class="bite">Baixar</button>
+        </form>
+        <svg class="paw left-[19%]" viewBox="0 0 70 42" aria-hidden="true"><path d="M4 8C4-1 66-1 66 8V24C66 35 52 37 50 25C50 40 35 42 35 28C35 42 19 40 19 25C17 37 4 35 4 24Z"/></svg>
+        <svg class="paw right-[19%]" viewBox="0 0 70 42" aria-hidden="true"><path d="M4 8C4-1 66-1 66 8V24C66 35 52 37 50 25C50 40 35 42 35 28C35 42 19 40 19 25C17 37 4 35 4 24Z"/></svg>
+      </div>
+      <p id="status" role="status" class="note"></p>
+    </div>
+  </main>
+
+  <footer class="px-6 py-4 text-center text-sm">Baixe apenas conteúdo que você tenha permissão para usar.</footer>
+</body>
+</html>

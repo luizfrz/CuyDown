@@ -1,0 +1,180 @@
+/*
+ * cuyDown — "recorte de papel": cores chapadas, formas tortas, um bicho que reage.
+ * Sem gradiente, vidro ou brilho.
+ * O estado do cuy vem de <body data-state="busy|ok|error" data-ready>.
+ */
+@import "tailwindcss" source(none);
+@source "./static/index.html";
+
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("fonts/shantell-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+@theme {
+  --font-sans: "Shantell Sans", ui-rounded, system-ui, sans-serif;
+
+  --color-field: #2f49d8;
+  --color-paper: #fff3dc;
+  --color-ink: #17123a;
+  --color-fur: #f0983f;
+  --color-fur-dark: #8c4a2c;
+  --color-blush: #ff8d85;
+  --color-sun: #ffd23f;
+  --color-leaf: #c6f26b;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Componentes ---------- */
+@layer components {
+  .headline {
+    @apply text-[clamp(3.25rem,7vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-balance;
+  }
+
+  /* plataforma reconhecida é circulada à mão */
+  .platform {
+    @apply relative text-base font-semibold;
+  }
+  .platform[data-active] {
+    @apply text-sun;
+  }
+  .platform[data-active]::after {
+    content: "";
+    @apply pointer-events-none absolute -inset-x-3.5 -inset-y-1.5;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M62 4C28 0 3 8 3 21s24 17 50 16 45-8 44-19S74 3 38 6' fill='none' stroke='%23ffd23f' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  /* tira de papel que o cuy segura */
+  .strip {
+    @apply relative flex flex-col gap-3 px-5 py-6 text-ink sm:flex-row sm:items-center sm:px-7;
+  }
+  .strip::before {
+    content: "";
+    @apply absolute inset-0 bg-paper;
+    clip-path: polygon(0 5%, 1.5% 0, 99% 3%, 100% 22%, 98.6% 38%, 100% 55%, 98.8% 74%, 100% 95%, 97% 100%, 1% 97%, 0 80%, 1.3% 62%, 0 45%, 1.2% 26%);
+  }
+  .strip > * {
+    @apply relative;
+  }
+  .strip :focus-visible {
+    outline-color: var(--color-field);
+  }
+  .link-line {
+    @apply flex min-w-0 flex-1 items-center gap-2 border-b-3 border-dashed border-ink/40;
+  }
+  .link-line:focus-within {
+    @apply border-solid border-field;
+  }
+  .link-line > input {
+    @apply min-w-0 flex-1 bg-transparent py-2 text-lg outline-none placeholder:text-ink/60;
+  }
+  .paste {
+    @apply cursor-pointer px-1 py-1 font-bold text-field underline decoration-wavy underline-offset-4;
+  }
+  .bite {
+    @apply cursor-pointer bg-ink px-7 py-3 text-lg font-extrabold text-paper disabled:cursor-wait;
+    border-radius: 16px 26px 14px 22px / 22px 14px 26px 16px;
+  }
+  .bite:enabled:hover {
+    @apply -rotate-2 bg-field;
+  }
+
+  .paw {
+    @apply pointer-events-none absolute -top-4 w-14 fill-blush;
+  }
+
+  .note {
+    @apply mx-auto mt-5 w-fit max-w-full -rotate-1 bg-paper px-4 py-2 text-center font-semibold wrap-anywhere text-ink;
+    border-radius: 14px 18px 12px 20px;
+  }
+  .note:empty {
+    @apply sr-only;
+  }
+  body[data-state="ok"] .note {
+    @apply bg-leaf;
+  }
+  body[data-state="error"] .note {
+    @apply bg-blush;
+  }
+
+  /* ---------- Expressões do cuy ---------- */
+  .eyes-happy,
+  .eyes-cross,
+  body[data-state="ok"] .eyes-open,
+  body[data-state="error"] .eyes-open {
+    display: none;
+  }
+  body[data-state="ok"] .eyes-happy,
+  body[data-state="error"] .eyes-cross {
+    display: inline;
+  }
+  .cuy :is(.eyes-open, .eye, .ear, .jaw, .cheek) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cuy .ear-left {
+    transform-origin: right center;
+  }
+  .cuy .ear-right {
+    transform-origin: left center;
+  }
+  /* olha para o link enquanto você digita */
+  .creature:focus-within .eyes-open {
+    translate: 0 6px;
+  }
+  body[data-ready] .ear-left {
+    rotate: 14deg;
+  }
+  body[data-ready] .ear-right {
+    rotate: -14deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cuy .ear {
+    transition: rotate 0.25s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+  .cuy .eye {
+    animation: blink 4.5s infinite;
+  }
+  body[data-state="busy"] .jaw {
+    animation: chew 0.34s ease-in-out infinite alternate;
+  }
+  body[data-state="busy"] .cheek {
+    animation: puff 0.34s ease-in-out infinite alternate;
+  }
+  body[data-state="ok"] .cuy {
+    animation: hop 0.5s ease-out 2;
+  }
+  body[data-state="error"] .cuy {
+    animation: shake 0.45s ease-in-out;
+  }
+}
+
+@keyframes blink {
+  0%, 94%, 100% { scale: 1 1; }
+  97% { scale: 1 0.1; }
+}
+@keyframes chew {
+  from { translate: -4px 0; }
+  to { translate: 4px 9px; }
+}
+@keyframes puff {
+  to { scale: 1.35; }
+}
+@keyframes hop {
+  50% { translate: 0 -18px; }
+}
+@keyframes shake {
+  25% { translate: -14px 0; }
+  75% { translate: 14px 0; }
+}
