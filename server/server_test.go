@@ -10,7 +10,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"cuydown/internal/downloader"
+	"cuydown/downloader"
 )
 
 func TestDownload(t *testing.T) {

@@ -14,7 +14,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"cuydown/internal/downloader"
+	"cuydown/downloader"
 )
 
 // DownloadFunc saves the video at link into dir and returns the file path.

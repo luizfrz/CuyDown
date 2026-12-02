@@ -8,9 +8,9 @@ import (
 	"os/exec"
 	"time"
 
-	"cuydown/internal/downloader"
-	"cuydown/internal/server"
-	"cuydown/web"
+	"cuydown"
+	"cuydown/downloader"
+	"cuydown/server"
 )
 
 func main() {
@@ -20,10 +20,9 @@ func main() {
 		}
 	}
 	port := cmp.Or(os.Getenv("PORT"), "8000")
-	// shortcut: local use only; public hosting needs auth, rate limits and a job queue
 	srv := &http.Server{
 		Addr:              "127.0.0.1:" + port,
-		Handler:           server.New(web.Static, downloader.Download),
+		Handler:           server.New(cuydown.Static, downloader.Download),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	log.Printf("cuyDown em http://localhost:%s", port)

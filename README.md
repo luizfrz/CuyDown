@@ -8,10 +8,22 @@
 
 ## Requisitos
 
-- Go 1.22+ (https://go.dev/doc/install)
-- Node.js 22+ (compila o Tailwind; o yt-dlp também usa para o YouTube)
-- ffmpeg: `sudo apt install ffmpeg`
-- yt-dlp recente (o do apt é antigo): `uv tool install "yt-dlp[default]"`
+| Ferramenta | Versão | Para quê | Instalação |
+|------------|--------|----------|------------|
+| Go | 1.22+ | servidor | [go.dev/doc/install](https://go.dev/doc/install) |
+| Node.js | 22+ | compilar o Tailwind e baixar do YouTube | [nodejs.org](https://nodejs.org/en/download) |
+| Make | qualquer | rodar os comandos | `sudo apt install make` |
+| FFmpeg | qualquer | juntar vídeo e áudio | `sudo apt install ffmpeg` |
+| uv | qualquer | instalar o yt-dlp | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) |
+| yt-dlp | recente | baixar os vídeos | `uv tool install "yt-dlp[default]"` |
+
+Os comandos `apt` valem para Ubuntu, Debian e derivados. Não instale o yt-dlp pelo `apt`: a versão é antiga.
+
+Confira se está tudo no `PATH`:
+
+```bash
+go version && node --version && make --version && ffmpeg -version && yt-dlp --version
+```
 
 ## Comandos
 
@@ -24,8 +36,10 @@ make test
 
 ```
 cmd/cuydown/          ponto de entrada
-internal/downloader/  validação de link e execução do yt-dlp
-internal/server/      rotas HTTP
-web/tailwind.css      visual: tokens (@theme), componentes e expressões do cuy
-web/static/           HTML, JS, fonte (OFL) e styles.css (gerado; não editar)
+downloader/           validação de link e execução do yt-dlp
+server/               rotas HTTP
+embed.go              embute static/ no binário
+styles/main.css       fonte do Tailwind: tokens, componentes e expressões do cuy
+static/index.html     página
+static/assets/        js/, fonts/ (OFL) e css/ (gerado; não editar)
 ```

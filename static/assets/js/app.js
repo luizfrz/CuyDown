@@ -1,7 +1,6 @@
 const $ = id => document.getElementById(id);
 const input = $('url'), go = $('go'), statusLine = $('status'), body = document.body;
 
-// state drives the guinea pig's face and the note color
 function say(text, state = '') {
   statusLine.textContent = text;
   body.dataset.state = state;
@@ -48,7 +47,6 @@ $('form').addEventListener('submit', async event => {
     });
     if (!response.ok) throw new Error((await response.json()).error);
     const encoded = response.headers.get('Content-Disposition')?.split("''")[1];
-    // shortcut: the file passes through browser memory; switch to a download token if huge files fail
     const blob = await response.blob();
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -57,7 +55,6 @@ $('form').addEventListener('submit', async event => {
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     say('Pronto! O vídeo está nos seus downloads.', 'ok');
   } catch (error) {
-    // TypeError = network failure
     say(error instanceof TypeError ? 'Sem conexão com o servidor.' : error.message, 'error');
   } finally {
     go.disabled = false;

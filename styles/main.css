@@ -1,14 +1,9 @@
-/*
- * cuyDown — "recorte de papel": cores chapadas, formas tortas, um bicho que reage.
- * Sem gradiente, vidro ou brilho.
- * O estado do cuy vem de <body data-state="busy|ok|error" data-ready>.
- */
 @import "tailwindcss" source(none);
-@source "./static/index.html";
+@source "../static/index.html";
 
 @font-face {
   font-family: "Shantell Sans";
-  src: url("fonts/shantell-sans.woff2") format("woff2");
+  src: url("../fonts/shantell-sans.woff2") format("woff2");
   font-weight: 300 800;
   font-display: swap;
 }

@@ -2,7 +2,7 @@
   "name": "cuydown",
   "private": true,
   "scripts": {
-    "css": "tailwindcss -i web/tailwind.css -o web/static/styles.css --minify"
+    "css": "tailwindcss -i styles/main.css -o static/assets/css/styles.css --minify"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
