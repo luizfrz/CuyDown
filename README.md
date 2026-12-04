@@ -1,4 +1,8 @@
-<p align="center">Baixa vídeos do YouTube, TikTok, Instagram e X. Uso local.</p>
+# cuyDown
+
+O cuyDown é um site que roda no seu computador e baixa vídeos do YouTube, TikTok, Instagram e X: você cola o link, o porquinho-da-índia mastiga e o MP4 vai para os seus downloads. Sem anúncios e sem cadastro.
+
+O servidor em Go usa o yt-dlp e o FFmpeg. Feito para uso local; baixe apenas conteúdo que você tenha permissão para usar.
 
 <img alt="Go" src="https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white" />
 <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" />
